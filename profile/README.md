@@ -37,7 +37,7 @@ X11 is a full frontend, with an X server written from scratch in Rust. Everythin
 
 Engine commits each window's geometry and pixels together. The window manager proposes layout and focus from anonymous nodes and never sees titles, process IDs or pixels. Shells draw panels, launchers and switchers through their own interfaces, and they get window metadata only with separate permission.
 
-Administration and the metadata broker still use the old socket protocol. The 9P application frontend and the shared contract between frontends and Engine are planned, not built; the drawing doesn't show them as finished.
+Administration and the metadata broker joined the shared 9P core in November. The general 9P application frontend and the shared contract between frontends and Engine are still planned.
 
 ## What Sophia borrows from Plan 9
 
@@ -45,9 +45,13 @@ A namespace is everything a connection can reach. The session builds each client
 
 The roles share file operations, not a record format. Small commands and discovery use lines of text; window-manager and shell traffic keeps compact binary records. Clients speak 9P directly. Kernel mounts aren't a security boundary, and Sophia doesn't use Plan 9's draw protocol.
 
-Portals are the only way between namespaces. The portal service decides whether a transfer may happen, and the receiving frontend carries it out. A 9P client gets one object bound into its tree, and revoking the grant makes its open files stale. An X client gets ordinary X semantics. File descriptors travel on a separate channel, never inside the 9P stream.
+## How applications share data
 
-Screen capture is the first portal: a frame record and the screenshot bytes for one named output. It works on both physical displays today, and locking the screen or changing a display revokes old grants on time. Mirrored displays are still being tested. A capture grant never lets anyone inject input. Agents use the same interfaces as every other client; they get no special permissions.
+When you paste text from a confined browser into a terminal, both programs speak X11. Sophia's X authority asks the [portal service](https://github.com/sophia-org/sophia/blob/master/docs/portal-authority.md) over 9P whether the terminal may receive the text. The grant covers that transfer alone. A paste in the other direction needs its own grant.
+
+An installed desktop has passed clipboard, PRIMARY and screen capture checks. A native capture client can read one authorized output through its 9P files. Locking the screen cuts off further reads.
+
+The [target architecture](https://github.com/sophia-org/sophia#target-portal-architecture) brings X11 applications and native C and Rust clients to the same portal service. Sophia is testing local shared-memory rings alongside sockets for portal traffic. Drag-and-drop, file and URI handoff, trusted prompts and notifications are still in development.
 
 Wayland is possible but off the roadmap. Someone could write a compatibility layer as a client of the planned 9P application frontend, once that frontend exists.
 
