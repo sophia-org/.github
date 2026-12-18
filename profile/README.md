@@ -49,7 +49,9 @@ The roles share file operations, not a record format. Small commands and discove
 
 When you paste text from a confined browser into a terminal, both programs speak X11. Sophia's X authority asks the [portal service](https://github.com/sophia-org/sophia/blob/master/docs/portal-authority.md) over 9P whether the terminal may receive the text. The grant covers that transfer alone. A paste in the other direction needs its own grant.
 
-An installed desktop has passed clipboard, PRIMARY and screen capture checks. A native capture client can read one authorized output through its 9P files. Locking the screen cuts off further reads.
+An installed desktop has passed clipboard, PRIMARY and screen capture checks. A capture grant lets a client read one output through its 9P files. It grants no input control. Locking the screen cuts off further reads.
+
+All 32 captures succeeded in a [test with mirrored displays](https://github.com/sophia-org/sophia/blob/master/docs/notes/investigations/hok3zvgt-deliver-the-admitted-observer-output-status-and-capture-path.md#current-resumption). We observed the session for more than five minutes, too briefly to judge long-term stability.
 
 The [target architecture](https://github.com/sophia-org/sophia#target-portal-architecture) brings X11 applications and native C and Rust clients to the same portal service. Sophia is testing local shared-memory rings alongside sockets for portal traffic. Drag-and-drop, file and URI handoff, trusted prompts and notifications are still in development.
 
