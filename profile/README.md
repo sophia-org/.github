@@ -1,6 +1,6 @@
 # Sophia
 
-Sophia is a secure Linux desktop inspired by Plan 9, with atomic display transactions, a namespace for every client, and a native X11 server written in Rust. Engine owns the input devices and the display. The window manager and the shell run as separate processes, so a crash in either one doesn't take your session down.
+Sophia is a secure desktop inspired by Plan 9, built to run on more than one operating system and starting with Linux. It has atomic display transactions, a namespace for every client, and a native X11 server written in Rust. Engine owns the input devices and the display. The window manager and the shell run as separate processes, so a crash in either one doesn't take your session down.
 
 X11 is a full frontend, with an X server written from scratch in Rust. Everything else talks to Sophia over one shared 9P2000.L core. Each role keeps its own endpoint, file tree and permissions, even though they all share one server implementation.
 
@@ -63,9 +63,17 @@ Wayland is possible but off the roadmap. Someone could write a compatibility lay
 - **[sophia-website](https://github.com/sophia-org/sophia-website):** The source for [sophia.gg](https://sophia.gg), its documentation and blog.
 - **[hagia](https://github.com/sophia-org/hagia):** The reference window manager, a tiling window manager written in Nim. It uses Sophia's window-manager files over 9P and never sees window titles or contents.
 - **[narthex](https://github.com/sophia-org/narthex):** A reference shell that describes panels for Engine to draw and reserves screen space through Sophia's shell files.
+- **[sophia-desktop-sdk-c](https://github.com/sophia-org/sophia-desktop-sdk-c):** Native C99 client libraries for every Sophia role. They build without a Sophia checkout, and Nim and other languages can call them.
+- **[sophia-desktop-sdk-rs](https://github.com/sophia-org/sophia-desktop-sdk-rs):** The same role clients for Rust.
+- **[lom](https://github.com/sophia-org/lom):** A native shell drawn on the GPU with Masonry and Vello.
+- **[provlita](https://github.com/sophia-org/provlita):** A native GPU dock built with Xilem and Vello.
+- **[kleis](https://github.com/sophia-org/kleis):** A native screen locker for Sophia's lock role.
+- **[niltempus](https://github.com/sophia-org/niltempus):** One person's desktop assembled from Sophia, Hagia, Lom and bemenu, with its installer and qualification tools.
 
 ## Build on Sophia
 
 Window managers and shells run outside Engine, so you can write them in any language without taking over composition or input. If a supervised window manager or shell exits, Engine keeps the last frame on screen while the session restarts it.
 
-Start with [Building on Sophia](https://sophia.gg/docs/building-on-sophia/) and the [architecture map](https://sophia.gg/docs/architecture/). The [one-core decision](https://github.com/sophia-org/sophia/blob/master/docs/notes/decisions/zsx0tk4k-serve-every-public-role-from-one-9p-core-with-namespaces-as-composed-trees-and-portals-as-binds.md) explains where Sophia is headed, and the [status section](https://sophia.gg/#status) on the site says what's built today.
+Start with [Building on Sophia](https://sophia.gg/docs/building-on-sophia/), the [architecture map](https://sophia.gg/docs/architecture/) and the [protocols list](https://sophia.gg/docs/protocols/). The C and Rust SDKs above implement the client side. The [one-core decision](https://github.com/sophia-org/sophia/blob/master/docs/notes/decisions/zsx0tk4k-serve-every-public-role-from-one-9p-core-with-namespaces-as-composed-trees-and-portals-as-binds.md) explains where Sophia is headed, and the [status section](https://sophia.gg/#status) on the site says what's built today. Sophia is experimental and not yet a daily-driver desktop.
+
+Agents can start from [sophia.gg/llms.txt](https://sophia.gg/llms.txt), a short map of the docs, specifications and code.
