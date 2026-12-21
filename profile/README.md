@@ -1,8 +1,8 @@
 # Sophia
 
-Sophia is a secure desktop inspired by Plan 9, built to run on more than one operating system and starting with Linux. It has atomic display transactions, a namespace for every client, and a native X11 server written in Rust. Engine owns the input devices and the display. The window manager and the shell run as separate processes, so a crash in either one doesn't take your session down.
+Sophia is a Linux desktop inspired by Plan 9. It has atomic display transactions, a namespace for every client and a native X11 server. Engine owns the input devices and the display. The window manager and the shell run as separate processes, so a crash in either one doesn't take your session down.
 
-X11 is a full frontend, with an X server written from scratch in Rust. Everything else talks to Sophia over one shared 9P2000.L core. Each role keeps its own endpoint, file tree and permissions, even though they all share one server implementation.
+X11 is a full frontend, served by Sophia's own X server, which is written in Rust. Everything else talks to Sophia over one shared 9P2000.L core. Each role keeps its own endpoint, file tree and permissions, even though they all share one server implementation.
 
 ## The shape
 
@@ -12,9 +12,9 @@ X11 is a full frontend, with an X server written from scratch in Rust. Everythin
         ▼                              │
   ┌────────────────┐          ┌────────────────────┐
   │ X AUTHORITY    │          │ SHARED 9P CORE     │
-  │ Native Rust    │          │ 9P2000.L           │
-  │ Built from     │          │ Separate exports   │
-  │ scratch        │          │ and endpoints      │
+  │ Native X11     │          │ 9P2000.L           │
+  │ server         │          │ Separate exports   │
+  │                │          │ and endpoints      │
   └───────┬────────┘          └────────┬───────────┘
           │     admitted transactions, │
           │     proposals and commands │
@@ -37,7 +37,7 @@ X11 is a full frontend, with an X server written from scratch in Rust. Everythin
 
 Engine commits each window's geometry and pixels together. The window manager proposes layout and focus from anonymous nodes and never sees titles, process IDs or pixels. Shells draw panels, launchers and switchers through their own interfaces, and they get window metadata only with separate permission.
 
-Administration and the metadata broker joined the shared 9P core in November. The general 9P application frontend and the shared contract between frontends and Engine are still planned.
+Administration and the metadata broker joined the shared 9P core in November. Existing applications use X11 today. The 9P application frontend for new applications and the shared contract between frontends and Engine are still planned.
 
 ## What Sophia borrows from Plan 9
 
@@ -59,7 +59,7 @@ Wayland is possible but off the roadmap. Someone could write a compatibility lay
 
 ## Repositories
 
-- **[sophia](https://github.com/sophia-org/sophia):** Engine, the Rust X server, the shared 9P core, portals and session supervision. The [roadmap](https://github.com/sophia-org/sophia/blob/master/docs/strategic-roadmap.md) tracks the remaining work.
+- **[sophia](https://github.com/sophia-org/sophia):** Engine, the X server, the shared 9P core, portals and session supervision. The [roadmap](https://github.com/sophia-org/sophia/blob/master/docs/strategic-roadmap.md) tracks the remaining work.
 - **[sophia-website](https://github.com/sophia-org/sophia-website):** The source for [sophia.gg](https://sophia.gg), its documentation and blog.
 - **[hagia](https://github.com/sophia-org/hagia):** The reference window manager, a tiling window manager written in Nim. It uses Sophia's window-manager files over 9P and never sees window titles or contents.
 - **[narthex](https://github.com/sophia-org/narthex):** A reference shell that describes panels for Engine to draw and reserves screen space through Sophia's shell files.
