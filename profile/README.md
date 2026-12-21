@@ -1,6 +1,6 @@
 # Sophia
 
-Sophia is a Linux desktop inspired by Plan 9. It has atomic display transactions, a namespace for every client and a native X11 server. Engine owns the input devices and the display. The window manager and the shell run as separate processes, so a crash in either one doesn't take your session down.
+Sophia is a desktop inspired by Plan 9. It runs on Linux today and aims to run on other operating systems. It has atomic display transactions, a namespace for every client and a native X11 server. Engine owns the input devices and the display. The window manager and the shell run as separate processes, so a crash in either one doesn't take your session down.
 
 X11 is a full frontend, served by Sophia's own X server, which is written in Rust. Everything else talks to Sophia over one shared 9P2000.L core. Each role keeps its own endpoint, file tree and permissions, even though they all share one server implementation.
 
