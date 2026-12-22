@@ -1,8 +1,8 @@
 # Sophia
 
-Sophia is a desktop inspired by Plan 9. It runs on Linux today and aims to run on other operating systems. It has atomic display transactions, a namespace for every client and a native X11 server. Engine owns the input devices and the display. The window manager and the shell run as separate processes, so a crash in either one doesn't take your session down.
+Sophia is a display server inspired by Plan 9. It runs on Linux today and aims to run on other operating systems. It has atomic display transactions, a namespace for every client and a native X11 server. Engine owns the input devices and the display. The window manager and the shell run as separate processes, so a crash in either one doesn't take your session down.
 
-X11 is a full frontend, served by Sophia's own X server, which is written in Rust. Everything else talks to Sophia over one shared 9P2000.L core. Each role keeps its own endpoint, file tree and permissions, even though they all share one server implementation.
+X11 is a full frontend, served by Sophia's own X server. Everything else talks to Sophia over one shared 9P2000.L core. Each role keeps its own endpoint, file tree and permissions, even though they all share one server implementation.
 
 ## The shape
 
@@ -56,6 +56,10 @@ All 32 captures succeeded in a [test with mirrored displays](https://github.com/
 The [target architecture](https://github.com/sophia-org/sophia#target-portal-architecture) brings X11 applications and native C and Rust clients to the same portal service. Sophia is testing local shared-memory rings alongside sockets for portal traffic. Drag-and-drop, file and URI handoff, trusted prompts and notifications are still in development.
 
 Wayland is possible but off the roadmap. Someone could write a compatibility layer as a client of the planned 9P application frontend, once that frontend exists.
+
+## Agents and remote control
+
+Agent and remote control over 9P is in development. Agents and remote operators use the same interfaces as every other client, each with its own identity and revocable grants. Private trials work in disposable desktops, including one over SSH. An ordinary login issues no operator grants yet. [Who is driving the desktop?](https://sophia.gg/blog/who-is-driving/) explains the design, and the [operator security guide](https://github.com/sophia-org/sophia/blob/master/docs/sophia-operator-security.md) covers its limits.
 
 ## Repositories
 
