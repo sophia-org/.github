@@ -4,6 +4,12 @@ Sophia is a display server inspired by Plan 9. It runs on Linux today and aims t
 
 X11 is a full frontend, served by Sophia's own X server. Everything else talks to Sophia over one shared 9P2000.L core. Each role keeps its own endpoint, file tree and permissions, even though they all share one server implementation.
 
+## Three goals
+
+Three goals guide Sophia. **Security** means each program gets only the access it needs. **Portability** means a feature follows the same rules on every system that offers it. **Speed and low resource use** mean doing less work per frame. We measure how much CPU time each frame takes.
+
+When the goals conflict, security comes first. [Safe, light and portable](https://sophia.gg/blog/safe-light-portable/) explains why, and says what isn't finished.
+
 ## The shape
 
 ```text
