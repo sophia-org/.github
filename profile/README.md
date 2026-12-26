@@ -8,7 +8,7 @@ X11 is a full frontend, served by Sophia's own X server. Everything else talks t
 
 Three goals guide Sophia. **Security** means each program gets only the access it needs. **Portability** means a feature follows the same rules on every system that offers it. **Speed and low resource use** mean doing less work per frame. We measure how much CPU time each frame takes.
 
-When the goals conflict, security comes first. [Safe, light and portable](https://sophia.gg/blog/safe-light-portable/) explains why, and says what isn't finished.
+When the goals conflict, security comes first. [Secure, light and portable](https://sophia.gg/blog/secure-light-portable/) explains why, and says what isn't finished.
 
 ## The shape
 
