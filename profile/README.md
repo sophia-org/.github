@@ -1,6 +1,6 @@
 # Sophia
 
-Sophia is a display server inspired by Plan 9. It runs on Linux today and aims to run on other operating systems. It has atomic display transactions, a namespace for every client and a native X11 server. Engine owns the input devices and the display. The window manager and the shell run as separate processes, so a crash in either one doesn't take your session down.
+Sophia is a portable display server for X11 and 9P. It has atomic display transactions, a namespace for every client and a native X11 server. Engine owns the input devices and the display. The window manager and the shell run as separate processes, so a crash in either one doesn't take your session down.
 
 X11 is a full frontend, served by Sophia's own X server. Everything else talks to Sophia over one shared 9P2000.L core. Each role keeps its own endpoint, file tree and permissions, even though they all share one server implementation.
 
@@ -43,7 +43,7 @@ When the goals conflict, security comes first. [Secure, light and portable](http
 
 Engine commits each window's geometry and pixels together. The window manager proposes layout and focus from anonymous nodes and never sees titles, process IDs or pixels. Shells draw panels, launchers and switchers through their own interfaces, and they get window metadata only with separate permission.
 
-Administration and the metadata broker joined the shared 9P core in November. Existing applications use X11 today. The 9P application frontend for new applications and the shared contract between frontends and Engine are still planned.
+Administration and the metadata broker joined the shared 9P core in November. Existing applications use X11 today.
 
 ## What Sophia borrows from Plan 9
 
@@ -84,6 +84,6 @@ Agent and remote control over 9P is in development. Agents and remote operators 
 
 Window managers and shells run outside Engine, so you can write them in any language without taking over composition or input. If a supervised window manager or shell exits, Engine keeps the last frame on screen while the session restarts it.
 
-Start with [Building on Sophia](https://sophia.gg/docs/building-on-sophia/), the [architecture map](https://sophia.gg/docs/architecture/) and the [protocols list](https://sophia.gg/docs/protocols/). The C and Rust SDKs above implement the client side. The [one-core decision](https://github.com/sophia-org/sophia/blob/master/docs/notes/decisions/zsx0tk4k-serve-every-public-role-from-one-9p-core-with-namespaces-as-composed-trees-and-portals-as-binds.md) explains where Sophia is headed, and the [status section](https://sophia.gg/#status) on the site says what's built today. Sophia is experimental and not yet a daily-driver desktop.
+Start with [Building on Sophia](https://sophia.gg/docs/building-on-sophia/), the [architecture map](https://sophia.gg/docs/architecture/) and the [protocols list](https://sophia.gg/docs/protocols/). The C and Rust SDKs above implement the client side. The [one-core decision](https://github.com/sophia-org/sophia/blob/master/docs/notes/decisions/zsx0tk4k-serve-every-public-role-from-one-9p-core-with-namespaces-as-composed-trees-and-portals-as-binds.md) explains where Sophia is headed, and the [status section](https://sophia.gg/#status) on the site says what's built today.
 
 Agents can start from [sophia.gg/llms.txt](https://sophia.gg/llms.txt), a short map of the docs, specifications and code.
